@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boletim Escolar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+
+    .aprovado {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .reprovado {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Boletim Escolar</h2>
+
+    <label for="nome">Nome do Aluno:</label>
+    <input type="text" id="nome" placeholder="Digite o nome do aluno">
+
+    <label for="nota1">Nota da Prova 1:</label>
+    <input type="number" id="nota1" min="0" max="10" step="0.1" placeholder="Ex: 7.5">
+
+    <label for="nota2">Nota da Prova 2:</label>
+    <input type="number" id="nota2" min="0" max="10" step="0.1" placeholder="Ex: 8.0">
+
+    <label for="nota3">Nota da Prova 3:</label>
+    <input type="number" id="nota3" min="0" max="10" step="0.1" placeholder="Ex: 6.5">
+
+    <button onclick="calcularMedia()">Calcular Média</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function calcularMedia() {
+      // Pegar os valores dos campos
+      const nome = document.getElementById('nome').value.trim();
+      const nota1 = parseFloat(document.getElementById('nota1').value);
+      const nota2 = parseFloat(document.getElementById('nota2').value);
+      const nota3 = parseFloat(document.getElementById('nota3').value);
+
+      // Validação básica
+      if (!nome) {
+        alert("Por favor, digite o nome do aluno.");
+        return;
+      }
+
+      if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3)) {
+        alert("Por favor, preencha todas as notas corretamente.");
+        return;
+      }
+
+      if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10 || nota3 < 0 || nota3 > 10) {
+        alert("As notas devem estar entre 0 e 10.");
+        return;
+      }
+
+      // Calcular média
+      const media = (nota1 + nota2 + nota3) / 3;
+
+      // Verificar se passou
+      const passou = media >= 7;
+
+      // Preparar mensagem
+      const mensagem = `Aluno: ${nome}\nMédia: ${media.toFixed(2)}\nSituação: ${passou ? 'Aprovado' : 'Reprovado'}`;
+
+      // Mostrar resultado com estilo
+      const resultadoDiv = document.getElementById('resultado');
+      resultadoDiv.textContent = mensagem;
+      resultadoDiv.className = passou ? 'aprovado' : 'reprovado';
+      resultadoDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
